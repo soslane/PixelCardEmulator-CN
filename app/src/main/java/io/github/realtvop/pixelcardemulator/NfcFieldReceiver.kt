@@ -43,6 +43,11 @@ class NfcFieldReceiver : BroadcastReceiver() {
         val cards = store.loadCards()
         if (cards.isEmpty()) return
 
+        // A card is already being emulated: leave it undisturbed instead of popping the
+        // lock-screen picker (which would also try to turn the screen on) over the reader.
+        val activeCardId = store.loadActiveCardId()
+        if (activeCardId != null && cards.any { it.id == activeCardId }) return
+
         // The full app already exposes card selection. Only open the restricted picker when the app
         // is in the background; lock-screen/background launches use the user-granted overlay capability.
         if (AppVisibility.hasVisibleActivity || !Settings.canDrawOverlays(context)) return
