@@ -111,6 +111,9 @@ class CardsViewModel(application: Application) : AndroidViewModel(application) {
     var restartDiscoveryAfterSwitch by mutableStateOf(emulator.restartDiscoveryAfterSwitch)
         private set
 
+    var screenOnReactivation by mutableStateOf(store.loadScreenOnReactivation())
+        private set
+
     val grantCommand: String
         get() = "adb shell pm grant ${getApplication<Application>().packageName} " +
             "android.permission.WRITE_SECURE_SETTINGS"
@@ -137,6 +140,7 @@ class CardsViewModel(application: Application) : AndroidViewModel(application) {
     }
 
     init {
+        ScreenOnReactivationService.sync(application)
         store.registerListener(preferenceListener)
         val hasPendingEmulation = emulator.hasPendingRestore
         if (hasPendingEmulation) {
@@ -183,6 +187,11 @@ class CardsViewModel(application: Application) : AndroidViewModel(application) {
     fun toggleRestartDiscoveryAfterSwitch() {
         restartDiscoveryAfterSwitch = !restartDiscoveryAfterSwitch
         emulator.restartDiscoveryAfterSwitch = restartDiscoveryAfterSwitch
+    }
+
+    fun toggleScreenOnReactivation() {
+        screenOnReactivation = !screenOnReactivation
+        store.saveScreenOnReactivation(screenOnReactivation)
     }
 
     /** Read from the system each time, so a language picked in system settings shows here too. */

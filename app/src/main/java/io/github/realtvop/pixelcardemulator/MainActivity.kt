@@ -157,6 +157,8 @@ class MainActivity : ComponentActivity() {
                         onToggleForceRaw = viewModel::toggleForceRaw,
                         restartDiscoveryAfterSwitch = viewModel.restartDiscoveryAfterSwitch,
                         onToggleRestartDiscoveryAfterSwitch = viewModel::toggleRestartDiscoveryAfterSwitch,
+                        screenOnReactivation = viewModel.screenOnReactivation,
+                        onToggleScreenOnReactivation = viewModel::toggleScreenOnReactivation,
                         language = viewModel.language,
                         onLanguageSelected = viewModel::setLanguage,
                         showPermissionBanner = !viewModel.secureSettingsGranted && !viewModel.forceRaw,

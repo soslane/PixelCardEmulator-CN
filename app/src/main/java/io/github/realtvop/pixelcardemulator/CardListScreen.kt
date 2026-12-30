@@ -100,6 +100,8 @@ fun CardListScreen(
     onToggleForceRaw: () -> Unit = {},
     restartDiscoveryAfterSwitch: Boolean = true,
     onToggleRestartDiscoveryAfterSwitch: () -> Unit = {},
+    screenOnReactivation: Boolean = true,
+    onToggleScreenOnReactivation: () -> Unit = {},
     language: AppLanguage = AppLanguage.SystemDefault,
     onLanguageSelected: (AppLanguage) -> Unit = {},
     showPermissionBanner: Boolean = false,
@@ -189,6 +191,21 @@ fun CardListScreen(
                                         },
                                         trailingIcon = {
                                             if (restartDiscoveryAfterSwitch) {
+                                                Icon(
+                                                    Icons.Rounded.Check,
+                                                    contentDescription = stringResource(R.string.enabled),
+                                                )
+                                            }
+                                        },
+                                    )
+                                    DropdownMenuItem(
+                                        text = { Text(stringResource(R.string.screen_on_reactivation)) },
+                                        onClick = {
+                                            appMenuOpen = false
+                                            onToggleScreenOnReactivation()
+                                        },
+                                        trailingIcon = {
+                                            if (screenOnReactivation) {
                                                 Icon(
                                                     Icons.Rounded.Check,
                                                     contentDescription = stringResource(R.string.enabled),

@@ -70,6 +70,11 @@
     <string name="continue_action">继续</string>
     <string name="more_options">更多选项</string>
     <string name="automatic_card_picker">读卡时弹出选卡</string>
+    <string name="screen_on_reactivation">亮屏自动激活</string>
+    <string name="screen_on_channel">门禁卡保活</string>
+    <string name="screen_on_channel_description">亮屏或解锁时自动重新激活当前门禁卡</string>
+    <string name="screen_on_notification_title">门禁卡保持激活中</string>
+    <string name="screen_on_notification_text">亮屏或解锁时自动重新激活当前卡片</string>
     <string name="raw_nci_mode">原始 NCI 模式</string>
     <string name="brief_disconnect_on_card_switch">切卡时断开 NFC 250 ms</string>
     <string name="no_active_card">未激活卡片</string>

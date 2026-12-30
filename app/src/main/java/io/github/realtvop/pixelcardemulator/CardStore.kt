@@ -10,6 +10,7 @@ private const val PreferencesName = "office_cards"
 private const val CardsKey = "cards"
 private const val DefaultCardKey = "default_card"
 private const val ActiveCardKey = "active_card"
+private const val ScreenOnReactivationKey = "screen_on_reactivation"
 
 /** Synchronous persistence for the small card catalog. Saving also redraws the home screen widgets. */
 class CardStore(private val context: Context) {
@@ -67,6 +68,18 @@ class CardStore(private val context: Context) {
             "Could not save the active card"
         }
         CardWidgets.requestUpdate(context)
+        ScreenOnReactivationService.sync(context)
+    }
+
+    /** Re-apply the active card whenever the screen turns on or the phone is unlocked. */
+    fun loadScreenOnReactivation(): Boolean =
+        preferences.getBoolean(ScreenOnReactivationKey, true)
+
+    fun saveScreenOnReactivation(enabled: Boolean) {
+        check(preferences.edit().putBoolean(ScreenOnReactivationKey, enabled).commit()) {
+            "Could not save the screen-on reactivation setting"
+        }
+        ScreenOnReactivationService.sync(context)
     }
 
     fun registerListener(listener: SharedPreferences.OnSharedPreferenceChangeListener) {
