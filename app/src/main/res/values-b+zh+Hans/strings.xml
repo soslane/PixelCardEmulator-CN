@@ -1,5 +1,5 @@
 <resources>
-    <string name="app_name">卡片模拟器</string>
+    <string name="app_name">Pixel门禁卡</string>
 
     <!-- Card list -->
     <string name="cards">卡片</string>
@@ -60,7 +60,7 @@
     <string name="wireless_connect_failed">配对成功，但无法连接无线调试。</string>
     <string name="wireless_command_timeout">无线调试未能完成权限命令。</string>
     <string name="wireless_grant_failed">无线调试未能授予权限。</string>
-    <string name="wireless_grant_succeeded">权限已授予，请返回卡片模拟器。</string>
+    <string name="wireless_grant_succeeded">权限已授予，请返回Pixel门禁卡。</string>
     <string name="wireless_grant_succeeded_title">权限已授予</string>
     <string name="wireless_grant_failed_title">无线调试设置失败</string>
     <string name="nfc_operation_failed">NFC 操作失败</string>
@@ -77,6 +77,8 @@
     <string name="set_up">设置</string>
     <string name="language">语言</string>
     <string name="language_system_default">跟随系统</string>
+    <string name="language_english" translatable="false">English</string>
+    <string name="language_simplified_chinese" translatable="false">简体中文</string>
     <string name="star_on_github">在 GitHub 上点个 Star</string>
 
     <!-- Home screen widgets -->

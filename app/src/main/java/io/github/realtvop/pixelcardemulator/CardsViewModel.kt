@@ -48,10 +48,10 @@ data class SavedCard(
 }
 
 val MockCards = listOf(
-    SavedCard("Office", "9C4E21B7"),
-    SavedCard("Home", "04A2247B915E80"),
-    SavedCard("Gym", "5A17C3F0"),
-    SavedCard("Parking garage", "08F13D6A22B94C7E0151"),
+    SavedCard("办公室", "9C4E21B7"),
+    SavedCard("家", "04A2247B915E80"),
+    SavedCard("健身房", "5A17C3F0"),
+    SavedCard("停车场", "08F13D6A22B94C7E0151"),
 )
 
 class CardsViewModel(application: Application) : AndroidViewModel(application) {
